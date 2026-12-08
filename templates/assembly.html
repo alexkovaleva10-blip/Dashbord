@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ tvs_id }} — Карточка сборки БН-800</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=4">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>{{ tvs_id }} • История выгорания сборки</h1>
+        <p class="topbar-sub">Подзона: {{ zone }} ({{ zone_full }}) • Позиция в сетке: ряд {{ latest.row + 1 }}, столбец {{ latest.col + 1 }}</p>
+      </div>
+      <div>
+        <span class="badge badge-{{ latest.status_code }}">{{ latest.status_label }}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-link" href="/">&larr; Вернуться на дашборд</a>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-title">Текущее выгорание ({{ latest.campaign }})</div>
+        <div class="kpi-value">{{ "%.2f"|format(latest.burnup_pct) }} % т.а.</div>
+        <div class="kpi-note">{{ "%.1f"|format(latest.burnup_mwd_kg) }} МВт·сут/кг</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-title">Циклов в зоне</div>
+        <div class="kpi-value">{{ latest.cycle_in_core }}</div>
+        <div class="kpi-note">Длительность кампании: {{ latest.eff_days }} эфф. сут.</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-title">Запас до предела {{ design_limit }} %</div>
+        <div class="kpi-value">{{ "%.2f"|format(latest.remaining_pct) }} %</div>
+        <div class="kpi-note">Использовано {{ latest.resource_used_pct }} % ресурса</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Показатели по микрокампаниям</h2>
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th>Микрокампания</th>
+            <th>Эфф. суток</th>
+            <th>Цикл в зоне</th>
+            <th>Выгорание, % т.а.</th>
+            <th>Выгорание, МВт·сут/кг</th>
+            <th>Остаток до {{ design_limit }}%</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in history %}
+          <tr>
+            <td><strong>{{ h.campaign }}</strong></td>
+            <td>{{ h.eff_days }}</td>
+            <td>{{ h.cycle_in_core }}</td>
+            <td>{{ "%.2f"|format(h.burnup_pct) }}</td>
+            <td>{{ "%.1f"|format(h.burnup_mwd_kg) }}</td>
+            <td>{{ "%.2f"|format(h.remaining_pct) }} %</td>
+            <td><span class="badge badge-{{ h.status_code }}">{{ h.status_label }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
