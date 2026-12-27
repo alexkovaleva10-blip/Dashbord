@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Дашборд выгорания топлива БН-800</title>
-  <link rel="stylesheet" href="/static/css/style.css?v=4">
+  <link rel="stylesheet" href="/static/css/style.css?v=5">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div>
-        <h1>БН-800 • Дашборд выгорания топлива</h1>
+        <h1>БН-800 - Дашборд выгорания топлива</h1>
         <p class="topbar-sub">
-          Белоярская АЭС • МОКС-топливо • Микрокампания {{ selected_campaign }}
+          Белоярская АЭС, МОКС-топливо, микрокампания {{ selected_campaign }}
         </p>
       </div>
       <div class="campaign-tabs">
@@ -29,20 +29,20 @@
       <div class="btn-group">
         <span class="group-label">Подзона:</span>
         {% for z in zones %}
-        <a class="pill-btn {% if z == selected_zone %}active{% endif %}"
+        <a class="filter-btn {% if z == selected_zone %}active{% endif %}"
            href="/?campaign={{ selected_campaign }}&zone={{ z }}&status={{ selected_status }}&search={{ search|urlencode }}">{{ z }}</a>
         {% endfor %}
       </div>
 
       <div class="btn-group">
         <span class="group-label">Статус:</span>
-        <a class="pill-btn {% if selected_status == 'Все' %}active{% endif %}"
+        <a class="filter-btn {% if selected_status == 'Все' %}active{% endif %}"
            href="/?campaign={{ selected_campaign }}&zone={{ selected_zone }}&status=Все&search={{ search|urlencode }}">Все</a>
-        <a class="pill-btn {% if selected_status == 'ok' %}active{% endif %}"
+        <a class="filter-btn {% if selected_status == 'ok' %}active{% endif %}"
            href="/?campaign={{ selected_campaign }}&zone={{ selected_zone }}&status=ok&search={{ search|urlencode }}">В норме</a>
-        <a class="pill-btn {% if selected_status == 'warning' %}active{% endif %}"
+        <a class="filter-btn {% if selected_status == 'warning' %}active{% endif %}"
            href="/?campaign={{ selected_campaign }}&zone={{ selected_zone }}&status=warning&search={{ search|urlencode }}">Задуматься</a>
-        <a class="pill-btn {% if selected_status == 'critical' %}active{% endif %}"
+        <a class="filter-btn {% if selected_status == 'critical' %}active{% endif %}"
            href="/?campaign={{ selected_campaign }}&zone={{ selected_zone }}&status=critical&search={{ search|urlencode }}">Менять</a>
       </div>
 
@@ -62,7 +62,7 @@
       <div class="card">
         <div class="kpi-title">ТВС в выборке</div>
         <div class="kpi-value">{{ kpi.total }}</div>
-        <div class="kpi-note">Зелёных: {{ kpi.ok_count }} • Жёлтых: {{ kpi.warning_count }} • Красных: {{ kpi.reload_count }}</div>
+        <div class="kpi-note">Зелёных: {{ kpi.ok_count }}, жёлтых: {{ kpi.warning_count }}, красных: {{ kpi.reload_count }}</div>
       </div>
       <div class="card">
         <div class="kpi-title">Среднее выгорание</div>
@@ -79,17 +79,17 @@
         </div>
       </div>
       <div class="card">
-        <div class="kpi-title">Нужно менять (&ge; {{ reload_threshold }}%)</div>
-        <div class="kpi-value" style="color: var(--red-dark);">{{ kpi.reload_count }}</div>
-        <div class="kpi-note">Предел ресурса: {{ design_limit }} % т.а.</div>
+        <div class="kpi-title">Нужно менять (от {{ reload_threshold }}%)</div>
+        <div class="kpi-value red-num">{{ kpi.reload_count }}</div>
+        <div class="kpi-note">Предупреждение заранее, предел {{ design_limit }} % т.а.</div>
       </div>
     </section>
 
     <div class="main-split">
       <section class="card">
-        <h2 class="card-title">Фрагмент активной зоны (сетка 7&times;7 — 49 ТВС)</h2>
+        <h2 class="card-title">Фрагмент активной зоны (сетка 7&times;7, 49 ТВС)</h2>
         <p class="sub-note">
-          Упрощённая модель в виде таблицы ячеек (в финале будут шестигранные соты). Центр 3&times;3 — ЗМО, среднее кольцо — ЗСО, край — ЗБО. Нажмите на ячейку для деталей.
+          Центр 3&times;3 - ЗМО, среднее кольцо - ЗСО, край - ЗБО. Нажмите на ячейку, чтобы увидеть историю.
         </p>
 
         <table class="core-table">
@@ -98,7 +98,7 @@
             {% for cell in row %}
             <td class="core-cell status-{{ cell.status_code }} {% if not cell.active %}dimmed{% endif %} {% if selected_tvs and selected_tvs.tvs_id == cell.tvs_id %}selected{% endif %}">
               <a href="/?campaign={{ selected_campaign }}&zone={{ selected_zone }}&status={{ selected_status }}&search={{ search|urlencode }}&tvs={{ cell.tvs_id }}"
-                 title="{{ cell.tvs_id }} ({{ cell.zone }}) — {{ '%.2f'|format(cell.burnup_pct) }} % — {{ cell.status_label }}">
+                 title="{{ cell.tvs_id }} ({{ cell.zone }}) - {{ '%.2f'|format(cell.burnup_pct) }} % - {{ cell.status_label }}">
                 <span class="cell-id">{{ cell.short_id }} ({{ cell.zone }})</span>
                 <span class="cell-val">{{ "%.1f"|format(cell.burnup_pct) }}%</span>
               </a>
@@ -109,17 +109,17 @@
         </table>
 
         <div class="legend">
-          <span class="legend-item"><span class="legend-box status-ok"></span> Всё хорошо (&lt; {{ warn_threshold }}%)</span>
-          <span class="legend-item"><span class="legend-box status-warning"></span> Стоит задуматься ({{ warn_threshold }}–9.9%)</span>
-          <span class="legend-item"><span class="legend-box status-critical"></span> Нужно менять (&ge; {{ reload_threshold }}%)</span>
+          <span class="legend-item"><span class="legend-box status-ok"></span> В норме (&lt; {{ warn_threshold }}%)</span>
+          <span class="legend-item"><span class="legend-box status-warning"></span> Задуматься ({{ warn_threshold }}–9.9%)</span>
+          <span class="legend-item"><span class="legend-box status-critical"></span> Менять (&ge; {{ reload_threshold }}%, до предела {{ design_limit }}%)</span>
         </div>
 
         {% if selected_tvs %}
         <div class="selected-box">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <div class="selected-head">
             <div>
               <strong>{{ selected_tvs.tvs_id }}</strong>
-              <span class="zone-dot">{{ selected_tvs.zone }}</span>
+              <span class="zone-tag">{{ selected_tvs.zone }}</span>
               <span class="badge badge-{{ selected_tvs.status_code }}">{{ selected_tvs.status_label }}</span>
             </div>
             <a class="link" href="/tvs/{{ selected_tvs.tvs_id }}">Открыть полную карточку &rarr;</a>
@@ -153,10 +153,10 @@
       <div class="right-col">
         <section class="card">
           <h2 class="card-title">Динамика выгорания по кампаниям</h2>
-          <p class="sub-note">Синий — среднее (% т.а.), оранжевый — максимум, пунктир — предел 11 %</p>
+          <p class="sub-note">Синий - среднее, оранжевый - максимум, пунктир - предел {{ design_limit }} % (с 10 % пора готовить замену)</p>
 
           <div class="col-chart">
-            <div class="limit-line"><span class="limit-label">11%</span></div>
+            <div class="limit-line"><span class="limit-label">Предел 11%</span></div>
             {% for t in trend %}
             <div class="col-group">
               <div class="col-pair">
@@ -179,7 +179,7 @@
           <div class="bar-row">
             <div class="bar-top">
               <span><strong>{{ z.zone }}</strong> ({{ z.count }} ТВС)</span>
-              <span>{{ "%.2f"|format(z.avg_pct) }} % • макс {{ "%.1f"|format(z.max_pct) }} %</span>
+              <span>{{ "%.2f"|format(z.avg_pct) }} %, макс {{ "%.1f"|format(z.max_pct) }} %</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill" style="width: {{ z.bar_pct }}%;"></div>
@@ -204,7 +204,7 @@
               {% for r in urgent_rows %}
               <tr>
                 <td><a class="link" href="/tvs/{{ r.tvs_id }}">{{ r.tvs_id }}</a></td>
-                <td><span class="zone-dot">{{ r.zone }}</span></td>
+                <td><span class="zone-tag">{{ r.zone }}</span></td>
                 <td><strong>{{ "%.2f"|format(r.burnup_pct) }} %</strong></td>
                 <td><span class="badge badge-{{ r.status_code }}">{{ r.status_label }}</span></td>
               </tr>
@@ -219,7 +219,7 @@
     </div>
 
     <p class="footer-note">
-      Минимальный рабочий прототип (Python + FastAPI + Jinja2) • Работает локально без интернета
+      Учебный прототип (Python, FastAPI, Jinja2)
     </p>
   </main>
 </body>

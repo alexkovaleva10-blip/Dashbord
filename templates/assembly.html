@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ tvs_id }} — Карточка сборки БН-800</title>
-  <link rel="stylesheet" href="/static/css/style.css?v=4">
+  <title>{{ tvs_id }} - Карточка сборки БН-800</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=5">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div>
-        <h1>{{ tvs_id }} • История выгорания сборки</h1>
-        <p class="topbar-sub">Подзона: {{ zone }} ({{ zone_full }}) • Позиция в сетке: ряд {{ latest.row + 1 }}, столбец {{ latest.col + 1 }}</p>
+        <h1>{{ tvs_id }} - История выгорания сборки</h1>
+        <p class="topbar-sub">Подзона: {{ zone }} ({{ zone_full }}), позиция в сетке: ряд {{ latest.row + 1 }}, столбец {{ latest.col + 1 }}</p>
       </div>
       <div>
         <span class="badge badge-{{ latest.status_code }}">{{ latest.status_label }}</span>
